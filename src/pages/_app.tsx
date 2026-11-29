@@ -8,10 +8,10 @@ import Head from "next/head";
 import Router from "next/router";
 import NProgress from "nprogress";
 import { ReactNode } from "react";
-import { SWRConfig } from "swr";
 import { useEffect } from "react";
-import { fetchCsrfToken } from "@/api/csrf";
+import { SWRConfig } from "swr";
 
+import { fetchCsrfToken } from "@/api/csrf";
 import { RootLayout } from "@/components/layout/RootLayout";
 // import { CustomerAuthProvider } from '@/contexts/CustomerAuthContext';
 
