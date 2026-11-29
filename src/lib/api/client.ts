@@ -16,7 +16,14 @@ const client = applyCaseMiddleware(axios.create(apiConfig), {
 });
 
 // Request Interceptor
+// Request Interceptor
 client.interceptors.request.use((config) => {
+  console.log("[API REQUEST]", {
+    baseURL: config.baseURL,
+    url: config.url,
+    method: config.method,
+  });
+
   const method = config.method?.toLowerCase();
 
   if (["post", "patch", "put", "delete"].includes(method ?? "")) {
@@ -29,7 +36,6 @@ client.interceptors.request.use((config) => {
 
   return config;
 });
-
 // Response Interceptor
 client.interceptors.response.use(
   (response) => response,
