@@ -2,69 +2,41 @@ import axios from "axios";
 import applyCaseMiddleware from "axios-case-converter";
 import Router from "next/router";
 
+import { getCsrfToken } from "@/api/csrf";
+import apiConfig from "@/lib/api/config";
+
 const logError = (error: unknown): void => {
   if (process.env.NODE_ENV !== "production") {
     console.error(error);
   }
 };
 
-const options = {
+const client = applyCaseMiddleware(axios.create(apiConfig), {
   ignoreHeaders: true,
-};
+});
 
-const client = applyCaseMiddleware(
-  axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001",
-    withCredentials: true,
-    headers: {
-      Accept: "application/json",
-    },
-  }),
-  options,
-);
-
-// CSRFトークンをCookieから取得
-const getCsrfToken = (): string | undefined => {
-  if (typeof document === "undefined") {
-    return undefined;
-  }
-
-  const cookie = document.cookie
-    .split("; ")
-    .find((row) => row.startsWith("CSRF-TOKEN="));
-
-  if (!cookie) {
-    return undefined;
-  }
-
-  return decodeURIComponent(cookie.split("=").slice(1).join("="));
-};
-
-// リクエストInterceptor
-// リクエストInterceptor
+// Request Interceptor
+// Request Interceptor
 client.interceptors.request.use((config) => {
-  const method = config.method?.toLowerCase();
+  console.log("[API REQUEST]", {
+    baseURL: config.baseURL,
+    url: config.url,
+    method: config.method,
+  });
 
-  console.log("[CSRF] Interceptor executed");
-  console.log("[CSRF] Method:", method);
+  const method = config.method?.toLowerCase();
 
   if (["post", "patch", "put", "delete"].includes(method ?? "")) {
     const token = getCsrfToken();
 
-    console.log("[CSRF] Cookie token exists:", !!token);
-
     if (token) {
       config.headers.set("X-CSRF-Token", token);
-      console.log("[CSRF] Header set:", config.headers.has("X-CSRF-Token"));
-    } else {
-      console.warn("[CSRF] Cookie token not found");
     }
   }
 
   return config;
 });
-
-// レスポンスInterceptor
+// Response Interceptor
 client.interceptors.response.use(
   (response) => response,
   (error) => {
