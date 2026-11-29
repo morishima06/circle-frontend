@@ -12,7 +12,7 @@ export const fetchCsrfToken = (): Promise<void> => {
 
   if (!csrfTokenPromise) {
     csrfTokenPromise = csrfClient
-      .get<{ csrf_token: string }>("/api/v1/csrf_token")
+      .get<{ csrf_token: string }>("/api/v1/csrf")
       .then((response) => {
         csrfToken = response.data.csrf_token;
       })
