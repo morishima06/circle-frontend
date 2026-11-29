@@ -9,6 +9,8 @@ import Router from "next/router";
 import NProgress from "nprogress";
 import { ReactNode } from "react";
 import { SWRConfig } from "swr";
+import { useEffect } from "react";
+import { fetchCsrfToken } from "@/api/csrf";
 
 import { RootLayout } from "@/components/layout/RootLayout";
 // import { CustomerAuthProvider } from '@/contexts/CustomerAuthContext';
@@ -28,6 +30,10 @@ type AppPropsWithLayout = AppProps & {
 const MyApp = ({ Component, pageProps }: AppPropsWithLayout) => {
   const getLayout =
     Component.getLayout ?? ((page) => <RootLayout>{page}</RootLayout>);
+
+  useEffect(() => {
+    fetchCsrfToken();
+  }, []);
 
   return (
     <>
