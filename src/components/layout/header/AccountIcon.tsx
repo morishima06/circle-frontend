@@ -19,10 +19,8 @@ export const AccountIcon = ({ isSignedIn }: Props) => {
   const handleLogout = async () => {
     try {
       await logout();
-      window.location.href = "/";
-    } catch (err: unknown) {
-      console.error("ログアウトに失敗しました", err);
-    }
+      await router.replace("/");
+    } catch (err: unknown) {}
   };
 
   const handleAccountClick = () => {
