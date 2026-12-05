@@ -20,7 +20,9 @@ export const AccountIcon = ({ isSignedIn }: Props) => {
     try {
       await logout();
       await router.replace("/");
-    } catch (err: unknown) {}
+    } catch (error: unknown) {
+      console.error("ログアウトに失敗しました", error);
+    }
   };
 
   const handleAccountClick = () => {
