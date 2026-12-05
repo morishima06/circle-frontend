@@ -1,3 +1,5 @@
+// src/lib/api/client.ts
+
 import axios from "axios";
 import applyCaseMiddleware from "axios-case-converter";
 import Router from "next/router";
@@ -7,7 +9,7 @@ import apiConfig from "@/lib/api/config";
 
 const logError = (error: unknown): void => {
   if (process.env.NODE_ENV !== "production") {
-    console.error(error);
+    console.error("[API ERROR]", error);
   }
 };
 
@@ -16,32 +18,62 @@ const client = applyCaseMiddleware(axios.create(apiConfig), {
 });
 
 // Request Interceptor
-// Request Interceptor
-client.interceptors.request.use((config) => {
-  console.log("[API REQUEST]", {
-    baseURL: config.baseURL,
-    url: config.url,
-    method: config.method,
-  });
+client.interceptors.request.use(
+  (config) => {
+    console.log("[API REQUEST]", {
+      baseURL: config.baseURL,
+      url: config.url,
+      method: config.method,
+    });
 
-  const method = config.method?.toLowerCase();
+    const method = config.method?.toLowerCase();
 
-  if (["post", "patch", "put", "delete"].includes(method ?? "")) {
-    const token = getCsrfToken();
+    if (["post", "patch", "put", "delete"].includes(method ?? "")) {
+      const token = getCsrfToken();
 
-    if (token) {
-      config.headers.set("X-CSRF-Token", token);
+      if (token) {
+        config.headers.set("X-CSRF-Token", token);
+      }
     }
-  }
 
-  return config;
-});
+    console.log("[AXIOS REQUEST INTERCEPTOR]", config.url);
+
+    return config;
+  },
+  (error: unknown) => {
+    logError(error);
+    return Promise.reject(error);
+  },
+);
+
 // Response Interceptor
 client.interceptors.response.use(
-  (response) => response,
-  (error) => {
+  (response) => {
+    console.log("[AXIOS RESPONSE]", {
+      url: response.config.url,
+      status: response.status,
+      data: response.data,
+    });
+
+    return response;
+  },
+  (error: unknown) => {
+    if (!axios.isAxiosError(error)) {
+      logError(error);
+      return Promise.reject(error);
+    }
+
     const status = error.response?.status;
     const data = error.response?.data?.error;
+
+    console.error("[AXIOS ERROR]", {
+      url: error.config?.url,
+      method: error.config?.method,
+      status,
+      code: error.code,
+      message: error.message,
+      response: error.response?.data,
+    });
 
     logError(error);
 
