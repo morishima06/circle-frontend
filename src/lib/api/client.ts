@@ -4,13 +4,26 @@ import axios from "axios";
 import applyCaseMiddleware from "axios-case-converter";
 import Router from "next/router";
 
-import { getCsrfToken } from "@/api/csrf";
 import apiConfig from "@/lib/api/config";
 
 const logError = (error: unknown): void => {
   if (process.env.NODE_ENV !== "production") {
     console.error("[API ERROR]", error);
   }
+};
+
+export const getCsrfToken = (): string | undefined => {
+  if (typeof document === "undefined") {
+    return undefined;
+  }
+
+  const cookie = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith("CSRF-TOKEN="));
+
+  return cookie
+    ? decodeURIComponent(cookie.substring("CSRF-TOKEN=".length))
+    : undefined;
 };
 
 const client = applyCaseMiddleware(axios.create(apiConfig), {
