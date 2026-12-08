@@ -31,10 +31,6 @@ const MyApp = ({ Component, pageProps }: AppPropsWithLayout) => {
   const getLayout =
     Component.getLayout ?? ((page) => <RootLayout>{page}</RootLayout>);
 
-  useEffect(() => {
-    fetchCsrfToken();
-  }, []);
-
   return (
     <>
       <Head>
