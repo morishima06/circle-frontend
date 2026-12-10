@@ -2,8 +2,6 @@ import Head from "next/head";
 import type { ReactNode } from "react";
 
 import { StoreLayout } from "@/components/layout/store/StoreLayout";
-import { CategoryGrid } from "@/features/Home/components/CategoryGrid";
-import { DesignerList } from "@/features/Home/components/DesignerList";
 
 const Home = () => {
   return (
