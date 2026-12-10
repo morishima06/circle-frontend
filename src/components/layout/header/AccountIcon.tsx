@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
 import { VscAccount } from "react-icons/vsc";
+import { useSession } from "@/features/customers/auth/hooks/useSession";
 
 import { useLogout } from "@/features/customers/auth/hooks/useLogout";
 
@@ -12,6 +13,7 @@ type Props = {
 
 export const AccountIcon = ({ isSignedIn }: Props) => {
   const { logout } = useLogout();
+  const { mutate } = useSession();
 
   const [isHovered, setIsHovered] = useState(false);
   const router = useRouter();
@@ -19,6 +21,7 @@ export const AccountIcon = ({ isSignedIn }: Props) => {
   const handleLogout = async () => {
     try {
       await logout();
+      await mutate();
       await router.replace("/");
     } catch (error: unknown) {
       console.error("ログアウトに失敗しました", error);
