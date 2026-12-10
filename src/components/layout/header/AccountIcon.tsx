@@ -3,9 +3,9 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
 import { VscAccount } from "react-icons/vsc";
-import { useSession } from "@/features/customers/auth/hooks/useSession";
 
 import { useLogout } from "@/features/customers/auth/hooks/useLogout";
+import { useSession } from "@/features/customers/auth/hooks/useSession";
 
 type Props = {
   isSignedIn: boolean;
