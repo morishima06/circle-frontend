@@ -15,10 +15,12 @@ const Home = () => {
           content="国内外のデザイナーズブランドを取り扱うオンラインストア。新着商品や人気ブランドを掲載しています。"
         />
       </Head>
+
       <div className="px-12">
         <CategoryGrid />
         <DesignerList />
       </div>
+
     </>
   );
 };
