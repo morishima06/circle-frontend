@@ -11,7 +11,7 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "circle-backend-7y1u.onrender.com",
+        hostname: "api.circle-shop.party",
         pathname: "/rails/active_storage/**",
       },
     ],
