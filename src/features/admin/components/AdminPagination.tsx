@@ -61,7 +61,7 @@ export const AdminPagination = ({
           {currentPage < totalPages && (
             <PaginationItem>
               <PaginationNext
-                className="cursor-pointer h-8 rounded-sm border-gray-200 bg-white text-sm text-gray-400 hover:bg-gray-400 hover:text-white"
+                className="h-8 cursor-pointer rounded-sm border-gray-200 bg-white text-sm text-gray-400 hover:bg-gray-400 hover:text-white"
                 onClick={() => onPageChange(currentPage + 1)}
               />
             </PaginationItem>

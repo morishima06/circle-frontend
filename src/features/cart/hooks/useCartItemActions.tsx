@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { addCartItem, destroyCartItem,updateCartItem } from "@/api/cartItem";
+import { addCartItem, destroyCartItem, updateCartItem } from "@/api/cartItem";
 
 import { useCart } from "./useCart";
 import { useCartItemCount } from "./useCartItemCount";

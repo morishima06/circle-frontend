@@ -160,7 +160,7 @@ export const SearchModal = ({ inputRef, closeModal }: Props) => {
           {/* 検索履歴 */}
           {showHistory && (
             <>
-              <div className="mb-4 mt-8 text-xs font-semibold text-gray-500">
+              <div className="mt-8 mb-4 text-xs font-semibold text-gray-500">
                 検索履歴
               </div>
 
@@ -185,7 +185,7 @@ export const SearchModal = ({ inputRef, closeModal }: Props) => {
                 <div className="mt-6 text-xs text-gray-500">検索中...</div>
               ) : designers.length > 0 ? (
                 <>
-                  <div className="mb-2 mt-6 text-xs font-semibold text-gray-500">
+                  <div className="mt-6 mb-2 text-xs font-semibold text-gray-500">
                     検索候補
                   </div>
 
