@@ -1,11 +1,9 @@
-import client from "@/lib/api/client";
-
+import type { PasswordResponse } from "@//types/customer/auth/password";
 import type {
   PasswordResetFormData,
   PasswordUpdateFormData,
 } from "@/features/customers/auth/schemas/passwordSchema";
-
-import type { PasswordResponse } from "@//types/customer/auth/password";
+import client from "@/lib/api/client";
 
 // パスワード再設定メール送信
 export const passwordReset = async (

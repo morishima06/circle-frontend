@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 
 import { passwordReset } from "@/api/customers/auth/passwordResets";
-
 import type { PasswordResetFormData } from "@/features/customers/auth/schemas/passwordSchema";
 
 export const usePasswordReset = () => {

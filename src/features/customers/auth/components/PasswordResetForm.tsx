@@ -1,12 +1,10 @@
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 
-import { InputField } from "@/components/ui/InputField";
 import { Button } from "@/components/ui/Button";
-
-import { passwordResetSchema } from "@/features/customers/auth/schemas/passwordSchema";
+import { InputField } from "@/components/ui/InputField";
 import type { PasswordResetFormData } from "@/features/customers/auth/schemas/passwordSchema";
-
+import { passwordResetSchema } from "@/features/customers/auth/schemas/passwordSchema";
 import { handleFormError } from "@/lib/errors/handleFormError";
 
 type Props = {

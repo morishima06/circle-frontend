@@ -1,10 +1,9 @@
 import Head from "next/head";
 
 import { StoreLayout } from "@/components/layout/store/StoreLayout";
-
-import { usePasswordReset } from "@/features/customers/auth/hooks/usePasswordReset";
-import { PasswordResetForm } from "@/features/customers/auth/components/PasswordResetForm";
 import { PasswordResetComplete } from "@/features/customers/auth/components/PasswordResetComplete";
+import { PasswordResetForm } from "@/features/customers/auth/components/PasswordResetForm";
+import { usePasswordReset } from "@/features/customers/auth/hooks/usePasswordReset";
 
 const PasswordResetPage = () => {
   const { isSubmitting, isSubmitted, submitPasswordReset } = usePasswordReset();
