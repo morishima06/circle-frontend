@@ -1,42 +1,77 @@
-// import { yupResolver } from "@hookform/resolvers/yup";
-// import TextOutlineField from "components/ui/TextOutlineField";
-// import { passwordResetSchema } from "lib/validation/schemas/passwordResetSchema";
-// import React from "react";
-// import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 
-// const PasswordResetForm = ({ resetPassword, email, token }) => {
-//   const {
-//     register,
-//     handleSubmit,
-//     formState: { errors, isSubmitting },
-//   } = useForm({
-//     resolver: yupResolver(passwordResetSchema),
-//   });
+import { Button } from "@/components/ui/Button";
+import { InputField } from "@/components/ui/InputField";
+import type { PasswordResetFormData } from "@/features/customers/auth/schemas/passwordSchema";
+import { passwordResetSchema } from "@/features/customers/auth/schemas/passwordSchema";
+import { handleFormError } from "@/lib/errors/handleFormError";
 
-//   const onSubmit = (data) => {
-//     resetPassword({ password: data.password, email, token });
-//   };
+type Props = {
+  onSubmit: (data: PasswordResetFormData) => Promise<void>;
+  isSubmitting: boolean;
+};
 
-//   return (
-//     <>
-//       <form onSubmit={handleSubmit(onSubmit)} className="mt-4 w-full">
-//         <div className="flex flex-col">
-//           <TextOutlineField
-//             label="パスワード"
-//             name="password"
-//             register={register}
-//             error={errors.password}
-//             type="password"
-//           />
-//           <button
-//             type="submit"
-//             className="mt-4 h-11 w-full rounded-md border border-slate-800 bg-slate-800 text-sm text-white hover:border-slate-700 hover:bg-slate-700 disabled:opacity-50"
-//           >
-//             パスワードをリセットする
-//           </button>
-//         </div>
-//       </form>
-//     </>
-//   );
-// };
-// export default PasswordResetForm;
+export const PasswordResetForm = ({ onSubmit, isSubmitting }: Props) => {
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors },
+  } = useForm<PasswordResetFormData>({
+    resolver: zodResolver(passwordResetSchema),
+    defaultValues: {
+      email: "",
+    },
+  });
+
+  const handleFormSubmit = async (data: PasswordResetFormData) => {
+    console.log("① handleFormSubmit:", data);
+
+    try {
+      console.log("２ handleFormSubmit:", data);
+
+      await onSubmit(data);
+    } catch (error) {
+      handleFormError(error, setError);
+    }
+  };
+
+  return (
+    <>
+      <p className="mb-8 text-sm text-gray-600">
+        ご登録のメールアドレスを入力してください。
+        パスワード再設定の案内をお送りします。
+      </p>
+
+      <form onSubmit={handleSubmit(handleFormSubmit)} noValidate>
+        <div className="mb-4">
+          <InputField<PasswordResetFormData>
+            label="メールアドレス"
+            name="email"
+            type="email"
+            autoComplete="email"
+            register={register}
+            error={errors.email}
+            placeholder="example@example.com"
+            size="sm"
+            height="sm"
+          />
+        </div>
+
+        {errors.root && (
+          <p className="mb-4 text-sm text-red-500">{errors.root.message}</p>
+        )}
+
+        <Button
+          type="submit"
+          size="sm"
+          className="w-full"
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? "送信中..." : "再設定メールを送信"}
+        </Button>
+      </form>
+    </>
+  );
+};
