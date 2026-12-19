@@ -10,7 +10,6 @@ import { useRouter } from "next/router";
 import { useState } from "react";
 
 import { confirmCheckout } from "@/api/checkout";
-import cardBrand from "@/assets/icons/cardBrand.png";
 import type { PaymentMethod } from "@/types/checkout";
 
 export const CheckoutForm = () => {
@@ -22,21 +21,16 @@ export const CheckoutForm = () => {
   const [error, setError] = useState("");
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("card");
-  console.log(paymentMethod);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setError(""); // 毎回リセット
-    console.log(1111);
+    setError("");
 
     try {
       const data = await confirmCheckout({
         paymentMethod,
       });
-      // ↑ ここでエラーなら catch に飛ぶので、以降は実行されない
-      console.log(data.clientSecret);
-      console.log(222);
 
       if (data.clientSecret) {
         if (!stripe || !elements) {
@@ -51,14 +45,14 @@ export const CheckoutForm = () => {
           return;
         }
 
-        const { error: stripeError, paymentIntent } =
-          await stripe.confirmCardPayment(data.clientSecret, {
+        const { error: stripeError } = await stripe.confirmCardPayment(
+          data.clientSecret,
+          {
             payment_method: {
               card: cardElement,
             },
-          });
-
-        console.log(paymentIntent);
+          },
+        );
 
         if (stripeError) {
           setError(stripeError.message ?? "決済エラーが発生しました");
@@ -66,18 +60,11 @@ export const CheckoutForm = () => {
         }
 
         router.replace(`/checkout/complete?token=${data.completeToken}`);
-
         return;
       }
-      setLoading(false);
-      console.log(8888888888888);
 
       router.replace(`/checkout/complete?token=${data.completeToken}`);
-
-      return;
     } catch (e: unknown) {
-      console.log(e);
-
       if (
         typeof e === "object" &&
         e !== null &&
@@ -96,6 +83,7 @@ export const CheckoutForm = () => {
   return (
     <form onSubmit={handleSubmit} className="mx-auto space-y-6">
       <h2 className="text-lg font-bold">支払い方法を選択</h2>
+
       <div className="space-y-3">
         {/* クレジットカード */}
         <div className="border border-slate-500 p-4">
@@ -110,7 +98,13 @@ export const CheckoutForm = () => {
               />
               <span className="mr-2 text-sm">クレジットカード</span>
             </div>
-            <Image src={cardBrand} alt="カードブランド" height={20} />
+
+            <Image
+              src="/icons/card_brand.png"
+              alt="カードブランド"
+              width={100}
+              height={20}
+            />
           </div>
 
           {paymentMethod === "card" && (
@@ -119,10 +113,12 @@ export const CheckoutForm = () => {
                 <label>カード番号</label>
                 <CardNumberElement className="mt-1 h-9 w-full border border-slate-500 py-2 pl-2" />
               </div>
+
               <div className="mb-2">
                 <label>有効期限</label>
                 <CardExpiryElement className="mt-1 h-9 w-full border border-slate-500 py-2 pl-2" />
               </div>
+
               <div className="mb-2">
                 <label>CVC</label>
                 <CardCvcElement className="mt-1 h-9 w-full border border-slate-500 py-2 pl-2" />
@@ -144,6 +140,7 @@ export const CheckoutForm = () => {
           </label>
         </div>
       </div>
+
       <button
         type="submit"
         disabled={loading || !stripe}
@@ -151,6 +148,7 @@ export const CheckoutForm = () => {
       >
         {loading ? "処理中..." : "支払いを確定する"}
       </button>
+
       {error && <p>{error}</p>}
     </form>
   );
