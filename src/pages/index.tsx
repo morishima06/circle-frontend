@@ -20,7 +20,6 @@ const Home = () => {
         <CategoryGrid />
         <DesignerList />
       </div>
-
     </>
   );
 };
