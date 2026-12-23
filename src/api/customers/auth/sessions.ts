@@ -2,7 +2,7 @@ import type { LoginData } from "@/features/customers/auth/schemas/loginSchema";
 import client from "@/lib/api/client";
 
 export const loginCustomer = async ({ email, password }: LoginData) => {
-  const res = await client.post("/api/v1/customers/login", {
+  const res = await client.post("/api/v1/customers/auth/login", {
     customer: {
       email,
       password,
@@ -13,7 +13,7 @@ export const loginCustomer = async ({ email, password }: LoginData) => {
 };
 
 export const logoutCustomer = async () => {
-  const res = await client.delete("/api/v1/customers/logout");
+  const res = await client.delete("/api/v1/customers/auth/logout");
 
   return res.data;
 };
